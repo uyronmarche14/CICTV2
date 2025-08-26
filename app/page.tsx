@@ -1,5 +1,5 @@
-import SinglePageLayout from './layouts/single-page-layout';
+import LandingPage from "./components/layout/landingLayoutPge";
 
 export default function Home() {
-  return <SinglePageLayout />;
+  return <LandingPage />;
 }

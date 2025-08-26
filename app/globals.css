@@ -1,240 +1,122 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
+/* Optimized CSS with minimal variables */
 :root {
-  /* Base colors */
   --radius: 0.625rem;
 
-  /* Brand Colors */
-  --primary-50: #f4eefe;
-  --primary-100: #e4d4fd;
-  --primary-200: #c6a9fa;
-  --primary-300: #a87ef8;
-  --primary-400: #8953f7;
-  --primary-500: #6e29f6; /* main */
-  --primary-600: #551ecc;
-  --primary-700: #3d1599;
-  --primary-800: #260c66;
-  --primary-900: #120633;
-  --primary-rgb: 110, 41, 246;
+  /* Core brand colors only */
+  --primary: #6e29f6;
+  --primary-foreground: #ffffff;
+  --secondary: #f629a8;
+  --accent: #29f6d2;
 
-  /* Secondary (magenta) */
-  --secondary-50: #fef0f9;
-  --secondary-100: #fdd7ef;
-  --secondary-200: #fbaee0;
-  --secondary-300: #f985d0;
-  --secondary-400: #f65cbf;
-  --secondary-500: #f629a8;
-  --secondary-600: #c21f84;
-  --secondary-700: #8d1760;
-  --secondary-800: #590f3c;
-  --secondary-900: #2c071e;
+  /* Essential layout colors */
+  --background: #000000;
+  --foreground: #ffffff;
+  --muted: #737373;
+  --border: #262626;
 
-  /* Accent (teal) */
-  --accent-50: #e6fcf9;
-  --accent-100: #bff9f1;
-  --accent-200: #80f3e5;
-  --accent-300: #40ecd8;
-  --accent-400: #1ee4cf;
-  --accent-500: #29f6d2;
-  --accent-600: #0cbca3;
-  --accent-700: #098c7a;
-  --accent-800: #065c52;
-  --accent-900: #032e29;
-
-  /* Neutral */
-  --neutral-50: #fafafa;
-  --neutral-100: #f5f5f5;
-  --neutral-200: #e5e5e5;
-  --neutral-300: #d4d4d4;
-  --neutral-400: #a3a3a3;
-  --neutral-500: #737373;
-  --neutral-600: #525252;
-  --neutral-700: #404040;
-  --neutral-800: #262626;
-  --neutral-900: #171717;
-
-  /* Text colors */
-  --text-primary: #000000;
-  --text-secondary: #525252;
-  --text-muted: #737373;
-
-  /* Status */
-  --success: #22c55e;
-  --warning: #facc15;
-  --error: #ef4444;
-  --info: #3b82f6;
-
-  /* Layout tokens */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-
-  /* Charts */
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-
-  /* Sidebar */
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: var(--primary-500);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: var(--accent-500);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* Font families */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-heading: "Blockletter", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  /* Brand */
-  --color-primary: var(--primary-500);
-  --color-primary-foreground: #ffffff;
-  --color-secondary: var(--secondary-500);
-  --color-secondary-foreground: #ffffff;
-  --color-accent: var(--accent-500);
-  --color-accent-hover: var(--accent-600);
-  --color-accent-foreground: #ffffff;
-
-  /* Status */
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-  --color-info: var(--info);
-
-  /* Text */
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-
-  /* Neutrals */
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  /* Layout */
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
-  /* Charts */
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  /* Sidebar */
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  /* Fonts */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Blockletter', sans-serif;
-
-  /* Radius */
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-}
-
-/* Import Blockletter font */
+/* Optimized font loading */
 @font-face {
-  font-family: 'Blockletter';
-  src: url('/Blockletter.otf') format('opentype');
+  font-family: "Blockletter";
+  src: url("/fonts/Blockletter.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
+/* Base styles */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #000000;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   font-weight: 400;
   line-height: 1.6;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 400;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-p, span, div {
-  font-family: var(--font-sans);
+/* Performance optimizations */
+img,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-
-  /* Dark mode brand flip */
-  --primary: var(--primary-300);
-  --primary-foreground: #120633;
-  --secondary: var(--secondary-300);
-  --secondary-foreground: #2c071e;
-  --accent: var(--accent-300);
-  --accent-foreground: #032e29;
-
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --destructive: #ef4444;
-
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-
-  /* Charts & sidebar adjust */
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: var(--primary-400);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: var(--accent-400);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* Clean animation performance */
+.hero-text {
+  will-change: transform, opacity;
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+/* Simple transitions for interactive elements */
+.interactive-element {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Basic GPU acceleration */
+.gpu-accelerated {
+  transform: translateZ(0);
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+}
+
+.title_taguig {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+  padding: 0;
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom styles */
+.container {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 0 1rem;
 }

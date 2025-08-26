@@ -1,0 +1,95 @@
+"use client";
+
+import { ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
+import { contentData } from "@/app/lib/constants/content";
+import { heroAnimations, viewportSettings } from "@/app/lib/animations";
+
+const HeroSection = () => {
+  const { hero } = contentData;
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center">
+      <motion.div
+        className="relative w-full max-w-[90vw] sm:max-w-[85vw] md:max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16 lg:py-20"
+        variants={heroAnimations.container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewportSettings}
+      >
+        <div className="flex flex-col items-center justify-center">
+          <div className="w-full flex flex-col items-center justify-center text-center">
+            {/* Pagbati text with enhanced fade-in */}
+            <motion.h1
+              className="hero-text font-bold text-white text-center w-full text-2xl sm:text-3xl md:text-4xl lg:text-5xl mb-2 md:mb-4 select-none"
+              variants={heroAnimations.fadeUp}
+            >
+              {hero.title}
+            </motion.h1>
+
+            {/* TECHSKOLARS text - Main title with enhanced scale animation */}
+            <motion.h1
+              className="hero-text interactive-element text-center font-black text-[var(--primary)] leading-[0.8] mb-2 md:mb-4 tracking-tighter w-full font-heading text-4xl sm:text-6xl md:text-8xl lg:text-9xl cursor-pointer select-none"
+              variants={heroAnimations.scaleIn}
+              whileHover={heroAnimations.hover.titleHover}
+              whileTap={{ scale: 0.96 }}
+            >
+              {hero.title2}
+            </motion.h1>
+
+            {/* ng TAGUIG section with enhanced slide animations */}
+            <div className="flex flex-col sm:flex-row items-center justify-center w-full gap-2 mb-4 md:mb-6">
+              <motion.h1
+                className="hero-text text-center font-black text-white font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl select-none"
+                variants={heroAnimations.slideLeft}
+              >
+                ng
+              </motion.h1>
+              <motion.h1
+                className="hero-text interactive-element text-center font-black text-[var(--primary)] leading-[0.8] tracking-tighter font-heading text-4xl sm:text-6xl md:text-8xl lg:text-12xl cursor-pointer select-none"
+                variants={heroAnimations.slideRight}
+                whileHover={heroAnimations.hover.subtitleHover}
+                whileTap={{ scale: 0.96 }}
+              >
+                {hero.title3}
+              </motion.h1>
+            </div>
+
+            {/* Tara text with enhanced scroll-down animation */}
+            <motion.div
+              className="mt-8 md:mt-12 lg:mt-16 flex flex-col items-center justify-center gap-3 md:gap-4"
+              variants={heroAnimations.scrollDown}
+            >
+              <motion.p
+                className="hero-text interactive-element text-white font-medium text-lg sm:text-xl md:text-2xl cursor-pointer select-none"
+                whileHover={heroAnimations.hover.textHover}
+                whileTap={{ scale: 0.92 }}
+              >
+                Tara na!
+              </motion.p>
+
+              <motion.div
+                variants={heroAnimations.bounce}
+                animate="animate"
+                whileHover={heroAnimations.hover.chevronHover}
+                className="gpu-accelerated cursor-pointer select-none"
+                onClick={() => {
+                  const aboutSection = document.querySelector("#about");
+                  aboutSection?.scrollIntoView({ behavior: "smooth" });
+                }}
+              >
+                <ChevronDown
+                  className="w-6 h-6 md:w-8 md:h-8 transition-all duration-300"
+                  color="var(--primary)"
+                  strokeWidth={2.5}
+                />
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+};
+
+export default HeroSection;

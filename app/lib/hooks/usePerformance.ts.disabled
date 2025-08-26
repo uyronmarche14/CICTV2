@@ -1,0 +1,50 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface PerformanceMetrics {
+  fcp: number | null; // First Contentful Paint
+  lcp: number | null; // Largest Contentful Paint
+  cls: number | null; // Cumulative Layout Shift
+  fid: number | null; // First Input Delay
+}
+
+export function usePerformance() {
+  const [metrics, setMetrics] = useState<PerformanceMetrics>({
+    fcp: null,
+    lcp: null,
+    cls: null,
+    fid: null,
+  });
+
+  useEffect(() => {
+    // Only run in browser
+    if (typeof window === "undefined") return;
+
+    // Check if web-vitals is available
+    import("web-vitals")
+      .then(({ getCLS, getFID, getFCP, getLCP }) => {
+        getCLS((metric) => {
+          setMetrics((prev) => ({ ...prev, cls: metric.value }));
+        });
+
+        getFID((metric) => {
+          setMetrics((prev) => ({ ...prev, fid: metric.value }));
+        });
+
+        getFCP((metric) => {
+          setMetrics((prev) => ({ ...prev, fcp: metric.value }));
+        });
+
+        getLCP((metric) => {
+          setMetrics((prev) => ({ ...prev, lcp: metric.value }));
+        });
+      })
+      .catch(() => {
+        // Fallback if web-vitals is not available
+        console.log("Web Vitals not available");
+      });
+  }, []);
+
+  return metrics;
+}
